@@ -41,7 +41,7 @@ StisInfo11 *scidata  i: info for science data
 	IODescPtr im;		/* descriptor for an image */
 	Hdr hdr;		/* header for SCI extension */
 	SingleGroup wav, sci;
-	char history[STIS_LINE+1];
+	char history[2*STIS_LINE+1];
 	double ratio;		/* ratio of exposure times and gains */
 	double exptime, midpt;	/* temporary variables */
 	int imset_ok;		/* value of header keyword IMSET_OK */
@@ -143,14 +143,8 @@ StisInfo11 *scidata  i: info for science data
 	    freeSingleGroup (&sci);
 
 	    if (extverWav == 1) {
-	        char tmpstr[996];  // 1026 - 30
-	        size_t strsize = strlen(scidata->input);
-	        size_t maxstrsize = strsize < 995 ? strsize : 995;
-	        for (size_t i=0; i<maxstrsize; i++)
-	            tmpstr[i] = scidata->input[i];
-	        tmpstr[maxstrsize] = '\0';
 		snprintf (history, sizeof(history), "Science file %s was subtracted.\n",
-			tmpstr);
+			scidata->input);
 		addHistoryKw (wav.globalhdr, history);
 		if (hstio_err())
 		    return (HEADER_PROBLEM);
